@@ -9,32 +9,65 @@
         button:hover { background: #0056b3; }
         .path-text { margin-left: 10px; color: #aaa; font-size: 0.9em; }
         #status { margin-top: 20px; font-weight: bold; color: #4caf50; }
+        
+        /* Navigation Styles */
+        .nav { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 15px; }
+        .nav button { background: #444; flex: 1; }
+        .nav button.active { background: #007bff; }
+        .screen { display: none; }
+        .screen.active { display: block; }
     </style>
 </head>
 <body>
     <h2>Clone Hero Packager</h2>
 
-    <div class="box">
-        <button id="btn-my-lib">Select YOUR Library</button>
-        <span class="path-text" id="path-my-lib">None selected</span>
+    <div class="nav">
+        <button id="nav-local" class="active">Local Compare</button>
+        <button id="nav-remote">Remote Sync</button>
     </div>
 
-    <div class="box">
-        <button id="btn-friend-lib">Select FRIEND'S Library</button>
-        <span class="path-text" id="path-friend-lib">None selected</span>
+    <div id="screen-local" class="screen active">
+        <div class="box">
+            <button id="btn-my-lib">Select YOUR Library</button>
+            <span class="path-text" id="path-my-lib">None selected</span>
+        </div>
+        <div class="box">
+            <button id="btn-friend-lib">Select FRIEND'S Library</button>
+            <span class="path-text" id="path-friend-lib">None selected</span>
+        </div>
+        <div class="box">
+            <button id="btn-output">Select OUTPUT Folder</button>
+            <span class="path-text" id="path-output">None selected</span>
+        </div>
+        <button id="btn-sync" style="background: #28a745; width: 100%; font-size: 1.1em;">Generate Update Pack</button>
     </div>
 
-    <div class="box">
-        <button id="btn-output">Select OUTPUT Folder</button>
-        <span class="path-text" id="path-output">None selected</span>
+    <div id="screen-remote" class="screen">
+        <div class="box">
+            <p>1. Export your song list to send to a friend:</p>
+            <button id="btn-export-list">Export My Library (.json)</button>
+        </div>
+        <hr style="border: 0; border-top: 1px solid #444; margin: 20px 0;">
+        <div class="box">
+            <p>2. Use a friend's list to see what they are missing:</p>
+            <button id="btn-select-my-lib-remote">Select YOUR Library</button>
+            <span class="path-text" id="path-my-lib-remote">None selected</span>
+        </div>
+        <div class="box">
+            <button id="btn-import-json">Select Friend's JSON List</button>
+            <span class="path-text" id="path-friend-json">None selected</span>
+        </div>
+        <div class="box">
+            <button id="btn-output-remote">Select OUTPUT Folder</button>
+            <span class="path-text" id="path-output-remote">None selected</span>
+        </div>
+        <button id="btn-sync-remote" style="background: #28a745; width: 100%; font-size: 1.1em;">Generate Remote Update Pack</button>
     </div>
 
-    <button id="btn-sync" style="background: #28a745; width: 100%; font-size: 1.1em;">Generate Update Pack</button>
-    
     <div id="status">Waiting for input...</div>
-<div style="width: 100%; background: #444; height: 10px; border-radius: 5px; margin-top: 10px;">
-    <div id="progress-bar" style="width: 0%; background: #28a745; height: 100%; border-radius: 5px; transition: width 0.2s;"></div>
-</div>
+    <div style="width: 100%; background: #444; height: 10px; border-radius: 5px; margin-top: 10px;">
+        <div id="progress-bar" style="width: 0%; background: #28a745; height: 100%; border-radius: 5px; transition: width 0.2s;"></div>
+    </div>
 
     <script src="./renderer.js"></script>
 </body>
